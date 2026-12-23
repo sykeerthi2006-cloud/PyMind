@@ -1,0 +1,506 @@
+[
+  {
+    "id": "python_intro",
+    "title": "Python Introduction",
+    "category": "Fundamentals",
+    "keywords": ["python", "introduction", "what is python", "features", "interpreted", "high level", "guido van rossum", "uses"],
+    "sample_questions": [
+      "What is Python?",
+      "Why is Python popular?",
+      "What are the main features of Python?"
+    ],
+    "summary": "Overview of Python, its design philosophy, key features, and real-world applications.",
+    "related_topics": ["python_installation", "variables", "data_types"],
+    "answer": "## What is Python?\n\n**Python** is a high-level, interpreted, general-purpose programming language created by **Guido van Rossum** and first released in **1991**. Its design emphasizes code readability and clean, expressive syntax.\n\n### Key Features\n- **Readable & Concise:** Uses indentation instead of curly braces, making code easy to read and maintain.\n- **Interpreted:** Code executes line by line without a separate manual compilation step.\n- **Dynamically Typed:** Variable types are determined at runtime rather than declared explicitly.\n- **Multi-Paradigm:** Supports procedural, object-oriented, and functional programming.\n- **Batteries Included:** Ships with a rich standard library and an enormous ecosystem of third-party packages.\n\n### Common Use Cases\n| Domain | Popular Tools / Libraries |\n| --- | --- |\n| Web Development | FastAPI, Django, Flask |\n| Data Science & Analytics | NumPy, Pandas, Matplotlib |\n| Machine Learning & AI | scikit-learn, PyTorch, TensorFlow |\n| Automation & Scripting | `os`, `pathlib`, `subprocess` |\n\n### First Python Program\n```python\ndef greet(name: str) -> str:\n    return f\"Hello, {name}! Welcome to Python.\"\n\nprint(greet(\"Learner\"))\n```"
+  },
+  {
+    "id": "python_installation",
+    "title": "Python Installation & Setup",
+    "category": "Fundamentals",
+    "keywords": ["install", "installation", "setup", "download", "python3", "pip", "path", "version", "windows", "mac", "linux"],
+    "sample_questions": [
+      "How do I install Python?",
+      "How to check my Python version?",
+      "How to set up Python on Windows?"
+    ],
+    "summary": "Step-by-step instructions to install Python, verify PATH, and use pip and virtual environments.",
+    "related_topics": ["python_intro", "modules_packages", "variables"],
+    "answer": "## Installing Python\n\nFollow these steps to install Python cleanly on your system:\n\n### Step-by-Step Setup (Windows / macOS / Linux)\n1. **Download:** Visit the official site at `python.org/downloads` and download the latest stable Python 3 release.\n2. **Run Installer (Windows):** Check **\"Add python.exe to PATH\"** at the bottom of the installer before clicking **Install Now**.\n3. **Verify Installation:** Open a terminal or PowerShell and run:\n\n```python\n# Run in your terminal / PowerShell (not inside Python):\n# python --version\n# pip --version\n```\n\n### Creating a Virtual Environment\nAlways isolate project dependencies using `venv`:\n\n```python\n# 1. Create a virtual environment named .venv\n# python -m venv .venv\n\n# 2. Activate it (Windows PowerShell)\n# .\\.venv\\Scripts\\Activate.ps1\n\n# 3. Activate it (macOS / Linux)\n# source .venv/bin/activate\n```"
+  },
+  {
+    "id": "variables",
+    "title": "Python Variables",
+    "category": "Fundamentals",
+    "keywords": ["variable", "variables", "assignment", "naming", "scope", "global", "local", "identifier"],
+    "sample_questions": [
+      "What are variables in Python?",
+      "How do you declare a variable in Python?",
+      "What are Python variable naming rules?"
+    ],
+    "summary": "How variables store references to objects, naming conventions, multiple assignment, and scope.",
+    "related_topics": ["data_types", "type_conversion", "functions"],
+    "answer": "## Python Variables\n\nA **variable** in Python is a named reference to an object stored in memory. Because Python is dynamically typed, you do not need to declare a variable's type beforehand.\n\n### Creating & Reassigning Variables\n```python\nname = \"PyMind\"      # str\nversion = 3.12       # float\nis_active = True     # bool\n\n# Multiple assignment\nx, y, z = 10, 20, 30\na = b = 0\n\n# Swapping values cleanly\nx, y = y, x\nprint(x, y)  # 20 10\n```\n\n### Naming Rules & Conventions\n- Must start with a letter (`a-z`, `A-Z`) or underscore (`_`).\n- Cannot start with a digit or use Python reserved keywords (`class`, `for`, `if`, etc.).\n- Case-sensitive (`age` and `Age` are different variables).\n- Follow **PEP 8**: use `snake_case` for variables and `UPPER_CASE` for constants (e.g., `MAX_RETRIES = 3`)."
+  },
+  {
+    "id": "data_types",
+    "title": "Python Data Types",
+    "category": "Fundamentals",
+    "keywords": ["data type", "data types", "int", "float", "str", "bool", "nonetype", "mutable", "immutable", "type()"],
+    "sample_questions": [
+      "What are the built-in data types in Python?",
+      "What is the difference between mutable and immutable types?",
+      "How do I check the data type of a variable?"
+    ],
+    "summary": "Built-in scalar and collection data types in Python, including mutability.",
+    "related_topics": ["variables", "type_conversion", "list_vs_tuple"],
+    "answer": "## Python Built-in Data Types\n\nEvery value in Python is an object with a specific data type. Use `type()` to inspect any object's type.\n\n### Core Data Types\n| Category | Types | Mutable? | Example |\n| --- | --- | --- | --- |\n| Numeric | `int`, `float`, `complex` | No | `42`, `3.14`, `2+3j` |\n| Text | `str` | No | `\"Python\"` |\n| Boolean | `bool` | No | `True`, `False` |\n| Sequence | `list`, `tuple`, `range` | `list`: Yes, `tuple`: No | `[1, 2]`, `(1, 2)` |\n| Mapping | `dict` | Yes | `{\"a\": 1}` |\n| Set | `set`, `frozenset` | `set`: Yes | `{1, 2, 3}` |\n| Null | `NoneType` | No | `None` |\n\n### Example\n```python\ncount = 10\nprice = 19.99\nlanguage = \"Python\"\nitems = [1, 2, 3]\n\nprint(type(count))     # <class 'int'>\nprint(type(price))     # <class 'float'>\nprint(isinstance(items, list))  # True\n```"
+  },
+  {
+    "id": "type_conversion",
+    "title": "Type Conversion (Casting)",
+    "category": "Fundamentals",
+    "keywords": ["type conversion", "casting", "implicit", "explicit", "int()", "float()", "str()", "list()", "bool()"],
+    "sample_questions": [
+      "What is type conversion in Python?",
+      "How do I convert a string to an integer?",
+      "Difference between implicit and explicit type casting?"
+    ],
+    "summary": "Implicit type coercion and explicit casting functions in Python.",
+    "related_topics": ["data_types", "variables", "strings"],
+    "answer": "## Type Conversion in Python\n\nType conversion transforms a value from one data type to another.\n\n### 1. Implicit Conversion\nPython automatically promotes smaller numeric types to prevent data loss:\n```python\na = 5       # int\nb = 2.5     # float\nresult = a + b\nprint(result, type(result))  # 7.5 <class 'float'>\n```\n\n### 2. Explicit Conversion (Type Casting)\nUse built-in constructor functions when converting explicitly:\n- `int(x)` — converts to integer (truncates floats, parses numeric strings)\n- `float(x)` — converts to floating-point number\n- `str(x)` — converts any object to its string representation\n- `list(x)`, `tuple(x)`, `set(x)` — converts between iterables\n- `bool(x)` — evaluates truthiness (`0`, `\"\"`, `[]`, `None` are `False`)\n\n```python\nuser_input = \"42\"\nage = int(user_input)\nprint(age + 8)         # 50\nprint(list(\"abc\"))     # ['a', 'b', 'c']\n```"
+  },
+  {
+    "id": "operators",
+    "title": "Python Operators",
+    "category": "Fundamentals",
+    "keywords": ["operator", "operators", "arithmetic", "comparison", "logical", "bitwise", "assignment", "membership", "identity", "is", "in"],
+    "sample_questions": [
+      "What are the different types of operators in Python?",
+      "What is the difference between == and is in Python?",
+      "How do // and ** operators work?"
+    ],
+    "summary": "Arithmetic, comparison, logical, assignment, bitwise, membership, and identity operators.",
+    "related_topics": ["conditional_statements", "data_types", "variables"],
+    "answer": "## Python Operators\n\nOperators perform operations on variables and values.\n\n### Main Operator Groups\n1. **Arithmetic:** `+`, `-`, `*`, `/` (true division), `//` (floor division), `%` (modulo), `**` (exponentiation)\n2. **Comparison:** `==`, `!=`, `>`, `<`, `>=`, `<=`\n3. **Logical:** `and`, `or`, `not`\n4. **Assignment:** `=`, `+=`, `-=`, `*=`, `/=`\n5. **Membership:** `in`, `not in`\n6. **Identity:** `is`, `is not` (checks if two variables point to the *exact same object in memory*)\n\n### Example\n```python\nprint(7 // 2)     # 3 (floor division)\nprint(2 ** 4)     # 16 (power)\n\nnums = [1, 2, 3]\nprint(2 in nums)  # True\n\na = [1, 2]\nb = [1, 2]\nprint(a == b)     # True  (same value)\nprint(a is b)     # False (different objects in memory)\n```"
+  },
+  {
+    "id": "conditional_statements",
+    "title": "Conditional Statements (if / elif / else)",
+    "category": "Control Flow",
+    "keywords": ["conditional", "if", "elif", "else", "ternary", "match", "case", "branching", "decision"],
+    "sample_questions": [
+      "How do conditional statements work in Python?",
+      "How to write an if-elif-else block?",
+      "Does Python have a ternary operator or switch statement?"
+    ],
+    "summary": "Decision-making with if, elif, else, inline ternary expressions, and structural match-case.",
+    "related_topics": ["operators", "for_loops", "while_loops"],
+    "answer": "## Conditional Statements in Python\n\nConditional statements execute different code blocks depending on whether boolean conditions evaluate to `True` or `False`.\n\n### `if`, `elif`, and `else`\n```python\nscore = 86\n\nif score >= 90:\n    grade = \"A\"\nelif score >= 80:\n    grade = \"B\"\nelif score >= 70:\n    grade = \"C\"\nelse:\n    grade = \"Needs Improvement\"\n\nprint(f\"Grade: {grade}\")\n```\n\n### Inline Ternary Expression\n```python\nstatus = \"Adult\" if age >= 18 else \"Minor\"\n```\n\n### Structural Pattern Matching (`match` / `case`, Python 3.10+)\n```python\ncommand = \"start\"\nmatch command:\n    case \"start\":\n        print(\"Starting service...\")\n    case \"stop\":\n        print(\"Stopping service...\")\n    case _:\n        print(\"Unknown command\")\n```"
+  },
+  {
+    "id": "for_loops",
+    "title": "For Loops in Python",
+    "category": "Control Flow",
+    "keywords": ["for", "loop", "for loop", "range", "enumerate", "zip", "iterate", "iteration"],
+    "sample_questions": [
+      "How does a for loop work in Python?",
+      "How to use range() and enumerate() in a for loop?",
+      "How to iterate over a list with index?"
+    ],
+    "summary": "Iterating over sequences with for loops, range(), enumerate(), and zip().",
+    "related_topics": ["while_loops", "break_continue_pass", "list_comprehensions"],
+    "answer": "## For Loops in Python\n\nA `for` loop iterates directly over items of any iterable (lists, strings, tuples, dictionaries, ranges, or generators).\n\n### Basic Iteration & `range()`\n```python\nfruits = [\"apple\", \"banana\", \"cherry\"]\nfor fruit in fruits:\n    print(fruit)\n\n# Loop from 0 to 4\nfor i in range(5):\n    print(i, end=\" \")  # 0 1 2 3 4\n```\n\n### Pythonic Helpers: `enumerate()` and `zip()`\n- Use `enumerate()` when you need both index and value.\n- Use `zip()` to iterate over multiple sequences in parallel.\n\n```python\nnames = [\"Alice\", \"Bob\"]\nscores = [92, 85]\n\nfor idx, name in enumerate(names, start=1):\n    print(f\"{idx}. {name}\")\n\nfor name, score in zip(names, scores):\n    print(f\"{name}: {score}\")\n```"
+  },
+  {
+    "id": "while_loops",
+    "title": "While Loops in Python",
+    "category": "Control Flow",
+    "keywords": ["while", "loop", "while loop", "infinite loop", "condition", "while else"],
+    "sample_questions": [
+      "How does a while loop work in Python?",
+      "When should I use a while loop instead of a for loop?",
+      "How to avoid an infinite while loop?"
+    ],
+    "summary": "Condition-controlled repetition with while loops and avoiding infinite loops.",
+    "related_topics": ["for_loops", "break_continue_pass", "conditional_statements"],
+    "answer": "## While Loops in Python\n\nA `while` loop repeats a block of code **as long as** a condition remains `True`. Use it when the number of iterations is not known in advance.\n\n### Example\n```python\ncount = 1\nwhile count <= 5:\n    print(f\"Step {count}\")\n    count += 1  # Always update the loop variable!\n```\n\n### `while ... else`\nAn optional `else` block runs if the loop finishes normally (without hitting `break`):\n```python\nattempts = 3\nwhile attempts > 0:\n    print(f\"Attempts left: {attempts}\")\n    attempts -= 1\nelse:\n    print(\"All attempts used.\")\n```\n\n> **Tip:** Always ensure the loop condition eventually becomes `False` (or has a `break` exit) to prevent infinite loops."
+  },
+  {
+    "id": "break_continue_pass",
+    "title": "Break, Continue, and Pass",
+    "category": "Control Flow",
+    "keywords": ["break", "continue", "pass", "loop control", "skip", "exit loop", "placeholder"],
+    "sample_questions": [
+      "What is the difference between break, continue, and pass?",
+      "When should I use pass in Python?",
+      "How do I exit a loop early?"
+    ],
+    "summary": "Controlling loop execution with break and continue, and using pass as a syntactic placeholder.",
+    "related_topics": ["for_loops", "while_loops", "conditional_statements"],
+    "answer": "## `break`, `continue`, and `pass`\n\n| Statement | Effect |\n| --- | --- |\n| `break` | Immediately terminates the enclosing loop. |\n| `continue` | Skips the rest of the current iteration and jumps to the next one. |\n| `pass` | Does nothing; acts as a syntactic placeholder for empty blocks. |\n\n### Example\n```python\nfor num in range(1, 8):\n    if num == 3:\n        continue  # Skip 3\n    if num == 6:\n        break     # Stop loop at 6\n    print(num, end=\" \")  # Output: 1 2 4 5\n\ndef future_feature():\n    pass  # Prevents IndentationError while designing\n```"
+  },
+  {
+    "id": "strings",
+    "title": "Python Strings",
+    "category": "Data Structures",
+    "keywords": ["string", "strings", "str", "slicing", "f-string", "format", "split", "join", "strip", "immutable"],
+    "sample_questions": [
+      "How do strings work in Python?",
+      "How does string slicing work?",
+      "What are f-strings in Python?"
+    ],
+    "summary": "Immutable text sequences, slicing, f-strings, and essential string methods.",
+    "related_topics": ["data_types", "lists", "type_conversion"],
+    "answer": "## Python Strings (`str`)\n\nStrings are **immutable** sequences of Unicode characters enclosed in single (`'...'`), double (`\"...\"`), or triple (`\"\"\"...\"\"\"`) quotes.\n\n### Indexing & Slicing\n```python\ntext = \"PyMind\"\nprint(text[0])      # 'P'\nprint(text[-1])     # 'd'\nprint(text[0:2])    # 'Py'\nprint(text[::-1])   # 'dniMyP' (reversed)\n```\n\n### f-Strings (Formatted String Literals)\n```python\ntopic = \"Python\"\nscore = 98.5\nprint(f\"Studying {topic} — Score: {score:.1f}%\")\n```\n\n### Common String Methods\n- `.strip()` — removes leading/trailing whitespace\n- `.lower()` / `.upper()` — changes case\n- `.split(sep)` — splits a string into a list\n- `sep.join(iterable)` — joins strings efficiently\n- `.replace(old, new)` — returns a new string with replacements"
+  },
+  {
+    "id": "lists",
+    "title": "Python Lists",
+    "category": "Data Structures",
+    "keywords": ["list", "lists", "append", "extend", "insert", "pop", "remove", "sort", "slicing", "mutable"],
+    "sample_questions": [
+      "What is a list in Python?",
+      "How do I add or remove items from a list?",
+      "What are common list methods?"
+    ],
+    "summary": "Ordered, mutable collections in Python with indexing, slicing, and built-in methods.",
+    "related_topics": ["list_vs_tuple", "tuples", "list_comprehensions"],
+    "answer": "## Python Lists (`list`)\n\nA **list** is an ordered, **mutable** collection that can hold elements of any data type (including duplicates).\n\n### Creating & Modifying Lists\n```python\nlanguages = [\"Python\", \"C\", \"Java\"]\nlanguages.append(\"Go\")        # Add to end\nlanguages.insert(1, \"Rust\")   # Insert at index 1\nlanguages.remove(\"C\")         # Remove by value\nlast = languages.pop()        # Remove & return last item\n\nprint(languages)  # ['Python', 'Rust', 'Java']\n```\n\n### Slicing & Sorting\n```python\nnums = [4, 1, 7, 2]\nprint(nums[1:3])        # [1, 7]\nprint(sorted(nums))     # Returns a new sorted list: [1, 2, 4, 7]\nnums.sort(reverse=True) # Sorts in-place descending\n```"
+  },
+  {
+    "id": "tuples",
+    "title": "Python Tuples",
+    "category": "Data Structures",
+    "keywords": ["tuple", "tuples", "immutable", "packing", "unpacking", "single element tuple"],
+    "sample_questions": [
+      "What is a tuple in Python?",
+      "How do you unpack a tuple?",
+      "Why use a tuple instead of a list?"
+    ],
+    "summary": "Ordered, immutable sequences ideal for fixed records, tuple unpacking, and dictionary keys.",
+    "related_topics": ["list_vs_tuple", "lists", "dictionaries"],
+    "answer": "## Python Tuples (`tuple`)\n\nA **tuple** is an ordered, **immutable** collection. Once created, its elements cannot be added, removed, or reassigned.\n\n### Creating & Unpacking Tuples\n```python\ncoordinates = (12.97, 77.59)\nsingle_item = (42,)  # Trailing comma is required for a 1-element tuple!\n\n# Tuple unpacking\nlat, lon = coordinates\nprint(f\"Latitude: {lat}, Longitude: {lon}\")\n```\n\n### When to Use Tuples\n- Representing fixed records (coordinates, RGB colors, database rows).\n- Returning multiple values from a function.\n- Using as keys in a `dict` or elements in a `set` (when all items inside are hashable)."
+  },
+  {
+    "id": "list_vs_tuple",
+    "title": "Difference Between List and Tuple",
+    "category": "Data Structures",
+    "keywords": ["list", "tuple", "difference", "list vs tuple", "compare", "mutable", "immutable", "performance"],
+    "sample_questions": [
+      "Explain the difference between a list and a tuple.",
+      "List vs tuple in Python",
+      "When should I use a list vs a tuple?"
+    ],
+    "summary": "Detailed comparison of Python lists and tuples across mutability, syntax, performance, and use cases.",
+    "related_topics": ["lists", "tuples", "sets", "dictionaries"],
+    "answer": "## List vs Tuple in Python\n\nBoth **lists** and **tuples** store ordered collections of items, but they differ fundamentally in **mutability** and intended use.\n\n### Key Differences\n| Feature | List (`list`) | Tuple (`tuple`) |\n| --- | --- | --- |\n| **Syntax** | Square brackets `[1, 2, 3]` | Parentheses `(1, 2, 3)` |\n| **Mutability** | **Mutable** (can add, remove, modify) | **Immutable** (cannot be changed after creation) |\n| **Memory & Speed** | Slightly larger memory, slower creation | More memory-efficient and faster |\n| **Hashable** | No (cannot be a `dict` key) | Yes, if all elements are immutable |\n| **Methods** | Many (`append`, `pop`, `sort`, etc.) | Only `count()` and `index()` |\n\n### Code Example\n```python\n# List: mutable\nshopping_list = [\"milk\", \"bread\"]\nshopping_list.append(\"eggs\")      # Works!\n\n# Tuple: immutable\nrgb_color = (255, 128, 0)\n# rgb_color[0] = 0                # Raises TypeError!\n```\n\n### Rule of Thumb\n- Use a **list** for homogeneous collections that grow, shrink, or change.\n- Use a **tuple** for fixed, heterogeneous records (e.g., `(name, age, role)`)."
+  },
+  {
+    "id": "sets",
+    "title": "Python Sets",
+    "category": "Data Structures",
+    "keywords": ["set", "sets", "unique", "union", "intersection", "difference", "unordered", "deduplicate"],
+    "sample_questions": [
+      "What is a set in Python?",
+      "How do I remove duplicates from a list using a set?",
+      "How do set operations like union and intersection work?"
+    ],
+    "summary": "Unordered collections of unique hashable elements with mathematical set operations.",
+    "related_topics": ["dictionaries", "lists", "data_types"],
+    "answer": "## Python Sets (`set`)\n\nA **set** is an unordered, mutable collection of **unique** hashable elements. Sets automatically eliminate duplicates and provide $O(1)$ average-time membership testing.\n\n### Creating & Using Sets\n```python\n# Note: {} creates an empty dict; use set() for an empty set\nnums = [1, 2, 2, 3, 4, 4]\nunique_nums = set(nums)  # {1, 2, 3, 4}\n\na = {1, 2, 3, 4}\nb = {3, 4, 5, 6}\n\nprint(a | b)  # Union:        {1, 2, 3, 4, 5, 6}\nprint(a & b)  # Intersection: {3, 4}\nprint(a - b)  # Difference:   {1, 2}\nprint(a ^ b)  # Symmetric:    {1, 2, 5, 6}\n```"
+  },
+  {
+    "id": "dictionaries",
+    "title": "Python Dictionaries",
+    "category": "Data Structures",
+    "keywords": ["dictionary", "dictionaries", "dict", "key", "value", "items", "keys", "values", "get", "mapping"],
+    "sample_questions": [
+      "What is a dictionary in Python?",
+      "How do I iterate over keys and values in a dictionary?",
+      "Why use dict.get() instead of brackets?"
+    ],
+    "summary": "Key-value mapping data structure with fast lookups, safe .get() access, and iteration.",
+    "related_topics": ["sets", "lists", "data_types"],
+    "answer": "## Python Dictionaries (`dict`)\n\nA **dictionary** stores data as **key-value pairs** (`{key: value}`). Keys must be unique and hashable (e.g., strings, numbers, tuples). Dictionaries preserve insertion order (Python 3.7+) and offer $O(1)$ average-time lookup.\n\n### Common Operations\n```python\nstudent = {\n    \"name\": \"Ananya\",\n    \"course\": \"Python\",\n    \"score\": 95,\n}\n\n# Safe access with .get() avoids KeyError\nprint(student.get(\"grade\", \"N/A\"))  # N/A\n\n# Add or update\nstudent[\"score\"] = 97\nstudent[\"year\"] = 2026\n\n# Iterate over key-value pairs\nfor key, value in student.items():\n    print(f\"{key}: {value}\")\n```"
+  },
+  {
+    "id": "functions",
+    "title": "Python Functions",
+    "category": "Functions & Functional Programming",
+    "keywords": ["function", "functions", "def", "return", "parameters", "arguments", "args", "kwargs", "default argument"],
+    "sample_questions": [
+      "What are Python functions?",
+      "How do *args and **kwargs work?",
+      "How do default parameters work in Python?"
+    ],
+    "summary": "Defining reusable blocks of code with def, parameters, return values, *args, and **kwargs.",
+    "related_topics": ["lambda_functions", "recursion", "decorators"],
+    "answer": "## Python Functions\n\nA **function** is a reusable, named block of code that performs a specific task. Functions help keep programs modular, readable, and DRY (Don't Repeat Yourself).\n\n### Defining & Calling a Function\n```python\ndef calculate_area(width: float, height: float = 1.0) -> float:\n    \"\"\"Return the area of a rectangle.\"\"\"\n    return width * height\n\nprint(calculate_area(5, 3))    # 15\nprint(calculate_area(5))       # 5.0 (uses default height=1.0)\n```\n\n### Variable Arguments: `*args` and `**kwargs`\n- `*args` collects extra positional arguments into a **tuple**.\n- `**kwargs` collects extra keyword arguments into a **dictionary**.\n\n```python\ndef log_event(event: str, *tags: str, **meta: object) -> None:\n    print(f\"Event: {event} | Tags: {tags} | Meta: {meta}\")\n\nlog_event(\"login\", \"auth\", \"web\", user=\"alice\", status=200)\n```"
+  },
+  {
+    "id": "lambda_functions",
+    "title": "Lambda Functions",
+    "category": "Functions & Functional Programming",
+    "keywords": ["lambda", "anonymous function", "inline function", "map", "filter", "sorted key"],
+    "sample_questions": [
+      "What is a lambda function in Python?",
+      "When should I use lambda vs def?",
+      "How to use lambda with sorted(), map(), or filter()?"
+    ],
+    "summary": "Single-expression anonymous functions and their common use with sorted, map, and filter.",
+    "related_topics": ["functions", "list_comprehensions", "decorators"],
+    "answer": "## Lambda Functions in Python\n\nA **lambda function** is a small, anonymous, single-expression function defined with the `lambda` keyword:\n\n`lambda arguments: expression`\n\n### Practical Examples\n```python\nsquare = lambda x: x ** 2\nprint(square(6))  # 36\n\n# Most useful as a key function for sorting\nstudents = [(\"Alice\", 88), (\"Bob\", 95), (\"Charlie\", 79)]\nby_score = sorted(students, key=lambda item: item[1], reverse=True)\nprint(by_score)  # [('Bob', 95), ('Alice', 88), ('Charlie', 79)]\n\n# With filter() and map()\nnums = [1, 2, 3, 4, 5]\nevens = list(filter(lambda n: n % 2 == 0, nums))  # [2, 4]\n```\n\n> **Best Practice:** Use `def` for anything multi-line or reused; reserve `lambda` for short inline callbacks."
+  },
+  {
+    "id": "recursion",
+    "title": "Recursion in Python",
+    "category": "Functions & Functional Programming",
+    "keywords": ["recursion", "recursive", "base case", "factorial", "fibonacci", "call stack"],
+    "sample_questions": [
+      "What is recursion in Python?",
+      "How do I write a recursive factorial function?",
+      "What is a base case in recursion?"
+    ],
+    "summary": "Functions calling themselves with a base case and recursive step.",
+    "related_topics": ["functions", "while_loops", "generators_iterators"],
+    "answer": "## Recursion in Python\n\n**Recursion** is a technique where a function calls itself to solve smaller subproblems of the same task.\n\nEvery recursive function needs two parts:\n1. **Base case:** Condition that stops the recursion.\n2. **Recursive case:** Step that reduces the problem toward the base case.\n\n### Example: Factorial\n```python\ndef factorial(n: int) -> int:\n    if n < 0:\n        raise ValueError(\"n must be non-negative\")\n    if n in (0, 1):        # Base case\n        return 1\n    return n * factorial(n - 1)  # Recursive step\n\nprint(factorial(5))  # 120\n```\n\n> **Note:** Python's default recursion depth limit is `1000` (inspect with `sys.getrecursionlimit()`). For very deep iterations, prefer a loop."
+  },
+  {
+    "id": "oop",
+    "title": "Object-Oriented Programming (OOP)",
+    "category": "Object-Oriented Programming",
+    "keywords": ["oop", "object oriented programming", "pillars", "encapsulation", "inheritance", "polymorphism", "abstraction", "design"],
+    "sample_questions": [
+      "Explain object-oriented programming.",
+      "What are the 4 pillars of OOP in Python?",
+      "Why is OOP used in Python?"
+    ],
+    "summary": "Overview of Object-Oriented Programming and its four core pillars in Python.",
+    "related_topics": ["classes_objects", "inheritance", "polymorphism", "encapsulation", "abstraction"],
+    "answer": "## Object-Oriented Programming (OOP) in Python\n\n**Object-Oriented Programming (OOP)** is a paradigm that organizes software around **objects**—bundles of data (attributes) and behavior (methods)—rather than loose functions.\n\n### The 4 Pillars of OOP\n1. **Encapsulation:** Bundling data and methods inside a class and controlling access to internal state.\n2. **Abstraction:** Hiding complex implementation details behind a clean, simple interface.\n3. **Inheritance:** Allowing a child class to reuse and extend attributes and methods from a parent class.\n4. **Polymorphism:** Allowing different classes to respond to the same method call in their own way.\n\n### Quick Example\n```python\nclass BankAccount:\n    def __init__(self, owner: str, balance: float = 0.0) -> None:\n        self.owner = owner\n        self._balance = balance\n\n    def deposit(self, amount: float) -> None:\n        if amount > 0:\n            self._balance += amount\n\n    def get_balance(self) -> float:\n        return self._balance\n\nacc = BankAccount(\"Maya\", 100.0)\nacc.deposit(50.0)\nprint(acc.get_balance())  # 150.0\n```"
+  },
+  {
+    "id": "classes_objects",
+    "title": "Classes and Objects",
+    "category": "Object-Oriented Programming",
+    "keywords": ["class", "object", "instance", "__init__", "self", "method", "attribute", "constructor"],
+    "sample_questions": [
+      "What is a class and an object in Python?",
+      "What is __init__ and self in Python?",
+      "Difference between class attribute and instance attribute?"
+    ],
+    "summary": "Creating blueprints with class, instantiating objects, __init__, self, and attributes.",
+    "related_topics": ["oop", "inheritance", "encapsulation"],
+    "answer": "## Classes and Objects in Python\n\n- A **class** is a blueprint defining attributes (data) and methods (functions).\n- An **object** is a concrete instance created from that class.\n- `__init__` is the initializer method called automatically when an object is created, and `self` refers to the current instance.\n\n### Example\n```python\nclass Car:\n    wheels = 4  # Class attribute (shared by all instances)\n\n    def __init__(self, brand: str, year: int) -> None:\n        self.brand = brand  # Instance attribute\n        self.year = year\n\n    def describe(self) -> str:\n        return f\"{self.year} {self.brand} ({Car.wheels} wheels)\"\n\ncar1 = Car(\"Toyota\", 2024)\ncar2 = Car(\"Honda\", 2025)\nprint(car1.describe())  # 2024 Toyota (4 wheels)\n```"
+  },
+  {
+    "id": "inheritance",
+    "title": "Inheritance in Python",
+    "category": "Object-Oriented Programming",
+    "keywords": ["inheritance", "subclass", "superclass", "parent", "child", "super()", "override", "multiple inheritance"],
+    "sample_questions": [
+      "What is inheritance in Python?",
+      "How does super() work in Python?",
+      "What is method overriding?"
+    ],
+    "summary": "Reusing and extending parent classes using inheritance, method overriding, and super().",
+    "related_topics": ["oop", "classes_objects", "polymorphism"],
+    "answer": "## Inheritance in Python\n\n**Inheritance** lets a child class (subclass) inherit attributes and methods from a parent class (superclass), promoting code reuse and logical hierarchies.\n\n### Example with `super()` and Method Overriding\n```python\nclass Animal:\n    def __init__(self, name: str) -> None:\n        self.name = name\n\n    def speak(self) -> str:\n        return \"Some sound\"\n\nclass Dog(Animal):\n    def __init__(self, name: str, breed: str) -> None:\n        super().__init__(name)  # Call parent initializer\n        self.breed = breed\n\n    def speak(self) -> str:     # Override parent method\n        return f\"{self.name} says Woof!\"\n\ndog = Dog(\"Buddy\", \"Labrador\")\nprint(dog.speak())  # Buddy says Woof!\n```"
+  },
+  {
+    "id": "polymorphism",
+    "title": "Polymorphism in Python",
+    "category": "Object-Oriented Programming",
+    "keywords": ["polymorphism", "duck typing", "method overriding", "operator overloading", "same interface"],
+    "sample_questions": [
+      "What is polymorphism in Python?",
+      "What is duck typing in Python?",
+      "Give an example of polymorphism."
+    ],
+    "summary": "Using a unified interface across different types via method overriding and duck typing.",
+    "related_topics": ["oop", "inheritance", "abstraction"],
+    "answer": "## Polymorphism in Python\n\n**Polymorphism** (\"many forms\") means different classes can implement the same method name or interface, allowing one piece of code to work seamlessly with different object types.\n\n### Example (Duck Typing & Method Overriding)\n```python\nclass Circle:\n    def __init__(self, r: float) -> None:\n        self.r = r\n    def area(self) -> float:\n        return 3.14159 * self.r ** 2\n\nclass Rectangle:\n    def __init__(self, w: float, h: float) -> None:\n        self.w, self.h = w, h\n    def area(self) -> float:\n        return self.w * self.h\n\ndef print_area(shape) -> None:\n    print(f\"Area: {shape.area():.2f}\")\n\nfor s in [Circle(5), Rectangle(4, 6)]:\n    print_area(s)\n```"
+  },
+  {
+    "id": "encapsulation",
+    "title": "Encapsulation in Python",
+    "category": "Object-Oriented Programming",
+    "keywords": ["encapsulation", "private", "protected", "name mangling", "property", "getter", "setter"],
+    "sample_questions": [
+      "What is encapsulation in Python?",
+      "How do private and protected attributes work in Python?",
+      "How to use @property in Python?"
+    ],
+    "summary": "Protecting internal object state with naming conventions and @property getters/setters.",
+    "related_topics": ["oop", "classes_objects", "abstraction"],
+    "answer": "## Encapsulation in Python\n\n**Encapsulation** bundles data and the methods that operate on it inside a class, restricting direct external modification of internal state.\n\n### Access Conventions\n- `name` — Public\n- `_name` — Protected (convention: internal use)\n- `__name` — Private (triggers name mangling to `_ClassName__name`)\n\n### Using `@property` for Validation\n```python\nclass Temperature:\n    def __init__(self, celsius: float) -> None:\n        self._celsius = celsius\n\n    @property\n    def celsius(self) -> float:\n        return self._celsius\n\n    @celsius.setter\n    def celsius(self, value: float) -> None:\n        if value < -273.15:\n            raise ValueError(\"Below absolute zero!\")\n        self._celsius = value\n\nt = Temperature(25)\nt.celsius = 30\nprint(t.celsius)  # 30\n```"
+  },
+  {
+    "id": "abstraction",
+    "title": "Abstraction in Python",
+    "category": "Object-Oriented Programming",
+    "keywords": ["abstraction", "abstract class", "abc", "abstractmethod", "interface"],
+    "sample_questions": [
+      "What is abstraction in Python?",
+      "How do abstract base classes (ABC) work in Python?",
+      "Difference between encapsulation and abstraction?"
+    ],
+    "summary": "Defining abstract interfaces with the abc module and hiding implementation complexity.",
+    "related_topics": ["oop", "polymorphism", "inheritance"],
+    "answer": "## Abstraction in Python\n\n**Abstraction** hides internal implementation details and exposes only the essential operations a user needs. In Python, formal interfaces are built using the `abc` (Abstract Base Class) module.\n\n### Example with `ABC` and `@abstractmethod`\n```python\nfrom abc import ABC, abstractmethod\n\nclass PaymentProcessor(ABC):\n    @abstractmethod\n    def pay(self, amount: float) -> None:\n        pass\n\nclass CreditCardProcessor(PaymentProcessor):\n    def pay(self, amount: float) -> None:\n        print(f\"Paid ${amount:.2f} via Credit Card.\")\n\n# PaymentProcessor()  -> TypeError (cannot instantiate abstract class)\nprocessor = CreditCardProcessor()\nprocessor.pay(49.99)\n```"
+  },
+  {
+    "id": "exception_handling",
+    "title": "Exception Handling in Python",
+    "category": "Error & File Handling",
+    "keywords": ["exception", "exception handling", "try", "except", "else", "finally", "raise", "custom exception", "error"],
+    "sample_questions": [
+      "What is exception handling?",
+      "How do try, except, else, and finally work?",
+      "How to raise a custom exception in Python?"
+    ],
+    "summary": "Gracefully handling runtime errors using try, except, else, finally, and raise.",
+    "related_topics": ["file_handling", "functions", "conditional_statements"],
+    "answer": "## Exception Handling in Python\n\n**Exception handling** prevents programs from crashing unexpectedly when runtime errors (exceptions) occur, allowing you to catch and recover gracefully.\n\n### Structure: `try` / `except` / `else` / `finally`\n- `try`: Code that might raise an exception.\n- `except`: Runs if a matching exception occurs.\n- `else`: Runs only if **no** exception occurred.\n- `finally`: Always runs (ideal for cleanup).\n\n### Example\n```python\ndef divide(a: float, b: float) -> float | None:\n    try:\n        result = a / b\n    except ZeroDivisionError:\n        print(\"Error: Cannot divide by zero.\")\n        return None\n    except TypeError as err:\n        print(f\"Invalid input type: {err}\")\n        return None\n    else:\n        return result\n    finally:\n        print(\"Division attempt completed.\")\n\nprint(divide(10, 2))  # 5.0\nprint(divide(10, 0))  # None\n```"
+  },
+  {
+    "id": "file_handling",
+    "title": "File Handling in Python",
+    "category": "Error & File Handling",
+    "keywords": ["file", "file handling", "open", "read", "write", "append", "with", "context manager", "pathlib", "csv", "json"],
+    "sample_questions": [
+      "How does file handling work in Python?",
+      "Why should I use the with statement for files?",
+      "How to read and write a text file in Python?"
+    ],
+    "summary": "Reading, writing, and appending files safely using open() and the with context manager.",
+    "related_topics": ["exception_handling", "modules_packages", "strings"],
+    "answer": "## File Handling in Python\n\nPython uses the built-in `open(filename, mode, encoding=\"utf-8\")` function to work with files. Always use the **`with` statement** (context manager) so the file closes automatically even if an error occurs.\n\n### Common File Modes\n| Mode | Meaning |\n| --- | --- |\n| `'r'` | Read (default; fails if file doesn't exist) |\n| `'w'` | Write (creates new or overwrites existing) |\n| `'a'` | Append to end of file |\n| `'rb'` / `'wb'` | Read / Write in binary mode |\n\n### Example\n```python\n# Writing to a file\nwith open(\"notes.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"Hello from PyMind!\\n\")\n\n# Reading from a file\nwith open(\"notes.txt\", \"r\", encoding=\"utf-8\") as f:\n    content = f.read()\n    print(content.strip())\n```"
+  },
+  {
+    "id": "modules_packages",
+    "title": "Modules and Packages",
+    "category": "Modular Python",
+    "keywords": ["module", "package", "import", "from", "as", "__init__.py", "pip", "standard library", "venv"],
+    "sample_questions": [
+      "What is the difference between a module and a package?",
+      "How does import work in Python?",
+      "What is __init__.py used for?"
+    ],
+    "summary": "Organizing Python code into reusable modules and packages with import statements.",
+    "related_topics": ["python_libraries", "python_installation", "file_handling"],
+    "answer": "## Modules and Packages in Python\n\n- A **module** is a single `.py` file containing Python definitions and statements.\n- A **package** is a directory containing multiple modules (typically with an `__init__.py` file).\n\n### Import Styles\n```python\nimport math\nfrom datetime import datetime\nimport numpy as np  # Import with alias\n\nprint(math.sqrt(25))         # 5.0\nprint(datetime.now().year)\n```\n\n### Why Modularize?\n- Keeps large codebases organized by responsibility.\n- Avoids naming collisions via namespaces.\n- Enables code reuse across projects."
+  },
+  {
+    "id": "list_comprehensions",
+    "title": "List Comprehensions",
+    "category": "Intermediate Python",
+    "keywords": ["list comprehension", "comprehension", "dict comprehension", "set comprehension", "pythonic"],
+    "sample_questions": [
+      "What is a list comprehension in Python?",
+      "How do I filter items in a list comprehension?",
+      "Give an example of dictionary comprehension."
+    ],
+    "summary": "Concise, readable syntax for creating lists, sets, and dictionaries from iterables.",
+    "related_topics": ["lists", "for_loops", "generators_iterators"],
+    "answer": "## List Comprehensions in Python\n\nA **list comprehension** provides a concise, Pythonic way to create a new list by transforming or filtering an existing iterable.\n\n**Syntax:** `[expression for item in iterable if condition]`\n\n### Examples\n```python\n# Squares of even numbers from 1 to 10\neven_squares = [x ** 2 for x in range(1, 11) if x % 2 == 0]\nprint(even_squares)  # [4, 16, 36, 64, 100]\n\n# Dictionary comprehension\nwords = [\"python\", \"code\", \"ai\"]\nword_lengths = {w: len(w) for w in words}\nprint(word_lengths)  # {'python': 6, 'code': 4, 'ai': 2}\n```"
+  },
+  {
+    "id": "generators_iterators",
+    "title": "Iterators and Generators",
+    "category": "Intermediate Python",
+    "keywords": ["iterator", "generator", "yield", "next", "__iter__", "__next__", "lazy evaluation", "memory"],
+    "sample_questions": [
+      "What is the difference between an iterator and a generator?",
+      "How does the yield keyword work in Python?",
+      "Why are generators memory efficient?"
+    ],
+    "summary": "Lazy iteration with the iterator protocol and memory-efficient generator functions using yield.",
+    "related_topics": ["list_comprehensions", "for_loops", "decorators"],
+    "answer": "## Iterators and Generators\n\n- An **iterator** is an object implementing `__iter__()` and `__next__()` that produces values one at a time.\n- A **generator** is a simpler way to create an iterator using a function with `yield` (or a generator expression `(...)`). Generators use **lazy evaluation**, computing values on demand without storing the entire sequence in memory.\n\n### Example\n```python\ndef countdown(n: int):\n    while n > 0:\n        yield n\n        n -= 1\n\nfor num in countdown(3):\n    print(num)  # 3, 2, 1\n\n# Generator expression\nsquares_gen = (x * x for x in range(1_000_000))\nprint(next(squares_gen))  # 0\nprint(next(squares_gen))  # 1\n```"
+  },
+  {
+    "id": "decorators",
+    "title": "Python Decorators",
+    "category": "Intermediate Python",
+    "keywords": ["decorator", "decorators", "@", "wrapper", "higher order function", "functools.wraps"],
+    "sample_questions": [
+      "Explain Python decorators.",
+      "How do you write a decorator in Python?",
+      "What does @functools.wraps do?"
+    ],
+    "summary": "Wrapping and extending function behavior cleanly using higher-order functions and @ syntax.",
+    "related_topics": ["functions", "lambda_functions", "generators_iterators"],
+    "answer": "## Python Decorators\n\nA **decorator** is a function that takes another function, adds extra behavior (such as logging, timing, or authentication), and returns a new function—without modifying the original function's source code.\n\n### How It Works\n1. Functions in Python are **first-class objects** (they can be passed as arguments and returned).\n2. The `@decorator_name` syntax is shorthand for `func = decorator_name(func)`.\n3. Use `@functools.wraps(func)` to preserve the original function's name and docstring.\n\n### Example: Execution Timer Decorator\n```python\nimport functools\nimport time\n\ndef timer(func):\n    @functools.wraps(func)\n    def wrapper(*args, **kwargs):\n        start = time.perf_counter()\n        result = func(*args, **kwargs)\n        elapsed = time.perf_counter() - start\n        print(f\"{func.__name__} ran in {elapsed:.4f}s\")\n        return result\n    return wrapper\n\n@timer\ndef process_data():\n    return sum(range(100_000))\n\nprocess_data()\n```"
+  },
+  {
+    "id": "python_libraries",
+    "title": "Popular Python Libraries",
+    "category": "Libraries & Data Science",
+    "keywords": ["library", "libraries", "ecosystem", "standard library", "third party", "requests", "fastapi", "django", "numpy", "pandas"],
+    "sample_questions": [
+      "What are the most popular Python libraries?",
+      "What is Python's standard library?",
+      "Which Python libraries are used for web and data science?"
+    ],
+    "summary": "Overview of Python's standard library and top third-party ecosystems.",
+    "related_topics": ["numpy_basics", "pandas_basics", "matplotlib_basics", "modules_packages"],
+    "answer": "## Python Libraries Ecosystem\n\nPython's strength comes from both its **Standard Library** (built-in) and **PyPI** third-party packages.\n\n### Essential Libraries by Domain\n| Domain | Libraries |\n| --- | --- |\n| **Standard Library** | `os`, `pathlib`, `json`, `datetime`, `math`, `re`, `collections` |\n| **Data Manipulation** | `numpy`, `pandas`, `polars` |\n| **Visualization** | `matplotlib`, `seaborn`, `plotly` |\n| **Machine Learning** | `scikit-learn`, `pytorch`, `tensorflow` |\n| **Web & APIs** | `fastapi`, `flask`, `django`, `requests`, `httpx` |\n| **Testing** | `pytest`, `unittest` |"
+  },
+  {
+    "id": "numpy_basics",
+    "title": "NumPy Basics",
+    "category": "Libraries & Data Science",
+    "keywords": ["numpy", "ndarray", "array", "vectorization", "matrix", "shape", "dtype", "np"],
+    "sample_questions": [
+      "What is NumPy in Python?",
+      "How do I create a NumPy array?",
+      "Why is NumPy faster than Python lists?"
+    ],
+    "summary": "Fast multi-dimensional arrays, vectorized math, and broadcasting with NumPy.",
+    "related_topics": ["pandas_basics", "matplotlib_basics", "ml_basics"],
+    "answer": "## NumPy Basics\n\n**NumPy** (Numerical Python) is the foundational library for scientific computing. Its core object is the `ndarray`—a fast, fixed-type, multi-dimensional array stored in contiguous memory.\n\n### Why NumPy?\n- **Vectorization:** Performs element-wise math in C without slow Python `for` loops.\n- **Broadcasting:** Automatically aligns arrays of compatible shapes.\n\n### Example\n```python\nimport numpy as np\n\narr = np.array([10, 20, 30, 40])\nprint(arr * 2)          # [20 40 60 80]\nprint(arr.mean())       # 25.0\n\nmatrix = np.zeros((2, 3))\nprint(matrix.shape)     # (2, 3)\n```"
+  },
+  {
+    "id": "pandas_basics",
+    "title": "Pandas Basics",
+    "category": "Libraries & Data Science",
+    "keywords": ["pandas", "dataframe", "series", "csv", "data analysis", "groupby", "filter", "pd"],
+    "sample_questions": [
+      "What is Pandas in Python?",
+      "What is a DataFrame and Series in Pandas?",
+      "How to read a CSV file and filter rows in Pandas?"
+    ],
+    "summary": "Tabular data manipulation and analysis using Pandas Series and DataFrames.",
+    "related_topics": ["numpy_basics", "matplotlib_basics", "ml_basics"],
+    "answer": "## Pandas Basics\n\n**Pandas** is Python's primary library for tabular data analysis and cleaning. Its two core structures are:\n- **`Series`:** A 1D labeled array (like a single column).\n- **`DataFrame`:** A 2D labeled table with rows and columns.\n\n### Example\n```python\nimport pandas as pd\n\ndata = {\n    \"name\": [\"Alice\", \"Bob\", \"Charlie\"],\n    \"score\": [88, 95, 72],\n}\ndf = pd.DataFrame(data)\n\n# Filter rows and compute summary\nhigh_scorers = df[df[\"score\"] >= 85]\nprint(high_scorers)\nprint(\"Average score:\", df[\"score\"].mean())\n```"
+  },
+  {
+    "id": "matplotlib_basics",
+    "title": "Matplotlib Basics",
+    "category": "Libraries & Data Science",
+    "keywords": ["matplotlib", "pyplot", "plot", "chart", "graph", "visualization", "bar", "scatter", "plt"],
+    "sample_questions": [
+      "What is Matplotlib in Python?",
+      "How do I create a simple line chart in Matplotlib?",
+      "What are common chart types in Matplotlib?"
+    ],
+    "summary": "Creating line, bar, scatter, and histogram visualizations with matplotlib.pyplot.",
+    "related_topics": ["numpy_basics", "pandas_basics", "ml_basics"],
+    "answer": "## Matplotlib Basics\n\n**Matplotlib** is Python's foundational 2D plotting library. Most everyday charts are created using the `matplotlib.pyplot` interface.\n\n### Common Plot Types\n- `plt.plot(x, y)` — Line chart\n- `plt.bar(x, y)` — Bar chart\n- `plt.scatter(x, y)` — Scatter plot\n- `plt.hist(data)` — Histogram\n\n### Example\n```python\nimport matplotlib.pyplot as plt\n\nx = [1, 2, 3, 4]\ny = [10, 20, 25, 30]\n\nplt.plot(x, y, marker=\"o\")\nplt.title(\"Weekly Progress\")\nplt.xlabel(\"Week\")\nplt.ylabel(\"Score\")\nplt.grid(True)\nplt.show()\n```"
+  },
+  {
+    "id": "ml_basics",
+    "title": "Basic Machine Learning with Python",
+    "category": "Libraries & Data Science",
+    "keywords": ["machine learning", "ml", "scikit-learn", "sklearn", "supervised", "unsupervised", "train test split", "model", "prediction"],
+    "sample_questions": [
+      "How is Python used in machine learning?",
+      "What are the basic steps of a machine learning workflow in Python?",
+      "Give a simple scikit-learn example."
+    ],
+    "summary": "Core ML concepts and a complete train/predict workflow using scikit-learn.",
+    "related_topics": ["numpy_basics", "pandas_basics", "matplotlib_basics"],
+    "answer": "## Basic Machine Learning Concepts in Python\n\nPython is the #1 language for **Machine Learning (ML)** thanks to libraries like **scikit-learn**, **NumPy**, and **Pandas**.\n\n### Typical ML Workflow\n1. **Collect & Clean Data** (`pandas`)\n2. **Split Data** into training and testing sets (`train_test_split`)\n3. **Choose & Train a Model** (`.fit(X_train, y_train)`)\n4. **Predict & Evaluate** (`.predict(X_test)` and accuracy/MSE metrics)\n\n### Simple `scikit-learn` Example\n```python\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nimport numpy as np\n\nX = np.array([[1], [2], [3], [4], [5]])\ny = np.array([2, 4, 6, 8, 10])\n\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\nmodel = LinearRegression()\nmodel.fit(X_train, y_train)\n\nprint(\"Predictions:\", model.predict(X_test))\n```"
+  }
+]
